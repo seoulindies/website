@@ -10,11 +10,14 @@ cover: /images/uploads/rp7.jpg
 platforms:
   - PC
 links:
-  - platform: game website
+  - platform: Website
     url: https://turtle-cream.com/games/rp7
-  - platform: steam
+  - platform: Steam
     url: https://store.steampowered.com/app/1334500/RP7_Spin_Your_Own_Encounter/
-  - {}
+  - platform: X
+    url: https://x.com/turtlecream
+  - platform: Facebook
+    url: https://www.facebook.com/turtlecream
 tags:
   - Roguelike
   - Roguelite

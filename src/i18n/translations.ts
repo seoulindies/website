@@ -120,7 +120,7 @@ export const translations = {
     //nav-header ------------------
     siteTitle: "서울 인디즈",
     news: "뉴스",
-    presenting: "소개",
+    presenting: "발표 신청",
     games: "게임",
     friends: "단체 목록",
     //welcome ------------------

@@ -6,7 +6,7 @@ excerpt: "'서울 인디즈(Seoul Indies)'는 2015년 박선용, 마크 플러�
 coverImage: /images/uploads/seoulindiesbannerforgoogleforms.png
 publishDate: 2026-12-27
 ---
-글: 덕수 ([@douglasvautour](https://x.com/douglasvautour))
+글: 덕수 ([@douglasvautour](https://x.com/douglasvautour)) (이 내용은 영어에서 기계 번역되었습니다.)
 
 '서울 인디즈(Seoul Indies)'는 2015년 박선용, 마크 플러리(Marc Flury), 김재우가 설립한 서울 기반의 인디 게임 개발자 모임입니다. 한국어와 영어를 모두 사용하는 이 모임은 서울에서 가장 오랫동안 꾸준히 운영되어 왔으며, 전 세계에서 온 다양한 멤버들이 함께하고 있습니다.
 

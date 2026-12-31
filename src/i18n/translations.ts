@@ -25,7 +25,8 @@ export const translations = {
       "Check back soon for our next community gathering!",
     meetupScroll: "Scroll to explore →",
     meetupView: "View meetup",
-    meetupNoPrevious: "Previous meetups will appear here after the event.",
+    meetupNoPrevious:
+      "Previous meetups will appear here after our first event.",
     //meetup-detail ------------------
     meetupBack: "Back to home",
     meetupDate: "Date",
@@ -57,12 +58,12 @@ export const translations = {
         {
           question: "What are the presentations like?",
           answer:
-            "Presentations should encourage participation, showcase gameplay, and be under 10 minutes long. Videos are fine, but keep it engaging and fun. We want to see your amazing game!",
+            "Presentations should encourage participation, showcase gameplay or a subject to discuss, and be under 10 minutes long. Videos are fine, but keep it engaging and fun. We look forward to your presentation!",
         },
         {
           question: "How can I apply to present?",
           answer:
-            "Click Present above and fill out the form. We usually take five presentations a month. If the form is closed, we've reached the maximum for that month.",
+            "Click 'Present' above and fill out the form. We usually take three to five presentations a month. If the form is closed, we've reached the maximum for that month.",
         },
         {
           question: "Can I pitch my product or service to the audience?",
@@ -89,7 +90,7 @@ export const translations = {
     blogEmptyTitle: "No posts found",
     blogPrevious: "Previous",
     blogNext: "Next",
-    blogPaginationLabel: "News pagination",
+    blogPaginationLabel: "Blog pagination",
     blogKindPost: "Post",
     blogKindMeetup: "Meetup",
     blogKindPastMeetup: "Past Meetup",
@@ -112,7 +113,7 @@ export const translations = {
     gamesDescription: "Made by people in our community",
     gamesSearch: "Search games",
     gamesPlaceholder: "Search title, developer...",
-    gamesBy: "By",
+    gamesBy: "By:",
     gamesEmptyTitle: "No games found",
     gamesEmptyDescription: "Try changing your search or filters.",
     gamesPrevious: "Previous",
@@ -123,25 +124,24 @@ export const translations = {
     //nav-header ------------------
     siteTitle: "서울 인디즈",
     news: "뉴스",
-    presenting: "소개",
+    presenting: "발표 신청 ↗",
     games: "게임",
     friends: "단체 목록",
     //welcome ------------------
     welcomeT: "어서오세요! Welcome!",
     welcomeP1:
-      "서울 인디즈는 게임 개발자, 게임을 사랑하는 분들, 그리고 멋진 사람들 누구나 함께하는 한국어·영어 이중 언어 모임이에요. 직접 만든 게임을 소개하고, 다른 게임도 플레이해 보고, 피드백을 나누며 함께 어울려요!",
+      "서울 인디즈는 게임 개발자, 게임을 사랑하는 분들, 그리고 그냥 멋진 사람들과 함께하는 한국어/영어 이중 언어 모임이에요. 직접 만든 게임을 소개하고, 다른 게임도 플레이해 보고, 피드백을 나누며 함께 어울려요!",
     welcomeP2:
-      "디스코드 서버에 들어오시거나, 궁금한 점은 소셜 미디어로 편하게 물어보세요!",
+      "궁금한 점이 있다면 디스코드 서버나 소셜 미디어로 편하게 물어보세요!",
     //meetup-listing ------------------
     meetupTitle: "다가오는 모임",
     meetupPrevious: "지난 모임",
-    meetupPreviousDesc:
-      "Explore memories, photos, and games from our previous meetups.",
-    meetupPrevView: "View meetup",
+    meetupPreviousDesc: "지난 모임의 추억과 사진, 게임을 둘러보세요.",
+    meetupPrevView: "모임 보기",
     meetupEntry: "참가비:",
     meetupDetails: "모임 자세히 보기",
-    meetupNoUpcoming: "아직 예정된 모임이 없습니다",
-    meetupNoUpcomingDescription: "다음 커뮤니티 모임 소식을 기대해 주세요!",
+    meetupNoUpcoming: "아직 예정된 모임이 없어요",
+    meetupNoUpcomingDescription: "곧 다음 모임 소식을 전해 드릴게요!",
     meetupScroll: "스크롤하여 둘러보기 →",
     meetupView: "모임 보기",
     meetupNoPrevious: "첫 모임이 끝나면 여기에 지난 모임이 표시돼요.",
@@ -151,8 +151,8 @@ export const translations = {
     meetupTime: "시간",
     meetupFee: "참가비",
     meetupLocation: "장소",
-    meetupRegister: "밋업 참가 신청",
-    meetupVenue: "장소 찾아보기",
+    meetupRegister: "모임 참가 신청하기",
+    meetupVenue: "오시는 길",
     meetupOpenMaps: "Google 지도에서 열기",
     meetupMapTitle: "지도 위치:",
     homeUrl: "/ko/",
@@ -160,9 +160,9 @@ export const translations = {
     meetupPrevGames: "게임",
     //latest-games ------------------
     latGamesT1: "한국에서 만든 게임",
-    latGamesT2: "우리 커뮤니티의 새로운 게임들",
-    latGamesB1: "View all games",
-    latGamesEmpty: "아직 등록된 게임이 없습니다.",
+    latGamesT2: "우리 커뮤니티의 최신 게임",
+    latGamesB1: "게임 전체 보기",
+    latGamesEmpty: "아직 등록된 게임이 없어요.",
     latGamesBy: "개발자:",
     //FAQ ------------------
     faq: {
@@ -171,17 +171,17 @@ export const translations = {
         {
           question: "모임은 어떤 식으로 진행되나요?",
           answer:
-            "매달 열리는 정기 모임은 새로운 사람들을 만날 수 있는 좋은 기회예요! 저녁 8시에 모여서 8시 30분에 발표를 시작하고, 9시 30분쯤 간식을 먹으며 쉬었다가 11시에 마무리해요. 모임 일정은 몇 주 전에 뉴스 페이지에 올라오고, 참가비도 공지에서 함께 안내해 드려요. 한 달 동안 소규모로 모이는 일도 자주 있으니, 디스코드에 들어오시면 소식을 놓치지 않으실 거예요!",
+            "매달 열리는 정기 모임은 새로운 사람들을 만날 수 있는 좋은 기회예요! 저녁 8시부터 모여서 8시 30분에 발표를 시작하고, 9시 30분쯤부터 가벼운 스낵/마실 것들과 함께 이야기 나누고, 11시에 마무리해요. 매 모임 날짜는 모임 몇 주 전에 뉴스 페이지에 올라올 것이고요. 참가비도 공지에서 함께 안내해 드립니다. 월간 모임 외에 소규모로 모이는 일도 종종 있으니, 디스코드에 들어오시면 소식을 놓치지 않으실 거예요!",
         },
         {
           question: "발표는 어떤 식으로 진행되나요?",
           answer:
-            "발표는 10분 이내로, 게임 플레이를 보여주면서 관객이 함께 참여할 수 있게 해 주세요. 영상도 괜찮지만, 재미있고 흥미롭게 구성해 주시면 좋아요. 여러분의 멋진 게임을 기대할게요!",
+            "발표는 10분 이내로, 실제 게임 플레이를 보여주거나 모두가 함께 논의할 수 있는 주제 발표가 가능합니다. 영상 발표도 괜찮지만, 재미있고 흥미롭게 구성해주세요. 여러분의 발표를 기대할게요!",
         },
         {
           question: "발표 신청은 어떻게 하나요?",
           answer:
-            "상단의 '발표 신청'을 눌러 양식을 작성해 주세요. 보통 한 달에 다섯 팀이 발표해요. 양식이 닫혀 있다면 그달 발표 신청이 마감된 거예요. 다음 달에 다시 신청해 주세요!",
+            "상단의 '발표 신청'을 눌러 양식을 작성해 주세요. 보통 한 달에 3~5 팀이 발표해요. 양식이 닫혀 있다면 그 달의 발표 신청이 마감된 거예요. 다음 달에 다시 신청해 주세요!",
         },
         {
           question: "제품이나 서비스를 홍보해도 되나요?",
@@ -190,7 +190,7 @@ export const translations = {
         {
           question: "영어나 한국어를 못해도 참여할 수 있나요?",
           answer:
-            "물론요! 최대한 통역을 도와드리고, 다양한 언어를 쓰는 분들도 편하게 함께할 수 있도록 노력할게요.",
+            "걱정마세요! 최대한 통역을 도와드리고, 다양한 언어를 쓰는 분들도 편하게 참여할 수 있도록 노력할게요.",
         },
         {
           question: "어떤 장비가 필요한가요?",
@@ -208,7 +208,7 @@ export const translations = {
     blogEmptyTitle: "게시글이 없습니다",
     blogPrevious: "이전",
     blogNext: "다음",
-    blogPaginationLabel: "뉴스 페이지 탐색",
+    blogPaginationLabel: "블로그 페이지 탐색",
     blogKindPost: "글",
     blogKindMeetup: "예정 모임",
     blogKindPastMeetup: "지난 모임",
@@ -228,12 +228,12 @@ export const translations = {
     //game-list ------------------
     gamesTitle: "인디 게임 둘러보기",
     gamesHeading: "게임",
-    gamesDescription: "우리 커뮤니티에서 만든 게임",
+    gamesDescription: "우리 커뮤니티 사람들이 만든 게임",
     gamesSearch: "게임 검색",
     gamesPlaceholder: "제목, 개발자로 검색...",
     gamesBy: "개발자:",
     gamesEmptyTitle: "게임을 찾을 수 없어요",
-    gamesEmptyDescription: "검색어나 필터를 변경해 보세요.",
+    gamesEmptyDescription: "검색어나 필터를 바꿔 보세요.",
     gamesPrevious: "이전",
     gamesNext: "다음",
   },

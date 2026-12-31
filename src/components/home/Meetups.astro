@@ -12,6 +12,25 @@ interface Props {
 const { locale } = Astro.props;
 const t = translations[locale];
 
+function toDateKey(
+  value: Date | string | undefined,
+  timeZone = "Asia/Seoul",
+): string | null {
+  if (!value) return null;
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+
+  // en-CA formats as YYYY-MM-DD
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+const todayKey = toDateKey(new Date()) ?? "";
+
 // Upcoming Meetups
 type CompleteMeetup = CollectionEntry<"meetups"> & {
   data: CollectionEntry<"meetups">["data"] & {
@@ -22,24 +41,33 @@ type CompleteMeetup = CollectionEntry<"meetups"> & {
   };
 };
 
-const meetups = filterByLocale(await getCollection("meetups"), locale).filter(
-  (meetup): meetup is CompleteMeetup =>
-    Boolean(
-      meetup.data.title?.trim() &&
-      meetup.data.date &&
-      meetup.data.location?.trim() &&
-      meetup.data.address?.trim(),
-    ),
-);
+const validMeetups = filterByLocale(
+  await getCollection("meetups"),
+  locale,
+).filter((meetup): meetup is CompleteMeetup => {
+  const parsedDate =
+    meetup.data.date instanceof Date
+      ? meetup.data.date
+      : new Date(meetup.data.date);
 
-const today = new Date();
-today.setHours(0, 0, 0, 0);
+  return Boolean(
+    meetup.data.title?.trim() &&
+    !Number.isNaN(parsedDate.getTime()) &&
+    meetup.data.location?.trim() &&
+    meetup.data.address?.trim(),
+  );
+});
 
-const sortedMeetups = [...meetups].sort(
-  (a, b) => a.data.date.getTime() - b.data.date.getTime(),
-);
+const upcomingMeetups = validMeetups
+  .filter((meetup) => {
+    const key = toDateKey(meetup.data.date);
+    return key !== null && key >= todayKey;
+  })
+  .sort(
+    (a, b) => new Date(a.data.date).getTime() - new Date(b.data.date).getTime(),
+  );
 
-const nextMeetup = sortedMeetups.find((meetup) => meetup.data.date >= today);
+const nextMeetup = upcomingMeetups[0];
 
 function getMeetupUrl(id: string) {
   return getLocalizedUrl(id, locale, "meetups");

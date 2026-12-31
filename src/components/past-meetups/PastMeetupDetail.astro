@@ -13,7 +13,8 @@ interface Props {
 const { meetup, locale } = Astro.props;
 const t = translations[locale];
 
-const meetupUrl = locale === "ko" ? "/ko/past-meetups/" : "/past-meetups/";
+// Fallback if opened directly or from outside the site
+const fallbackUrl = locale === "ko" ? "/ko/" : "/";
 
 // Resolve linked games from the games collection
 const allGames = await getCollection("games");
@@ -29,12 +30,13 @@ const meetupGames = allGames.filter((game) => {
 
 <Layout title={meetup.data.title}>
   <main class="mx-auto max-w-4xl py-8">
-    <a
-      href={meetupUrl}
+    <!-- <a
+      id="back-link"
+      href={fallbackUrl}
       class="text-sm text-slate-500 no-underline transition-colors hover:text-slate-900"
     >
-      &larr; {t.meetupPrevious}
-    </a>
+      ← {t.meetupPrevious}
+    </a> -->
 
     <article class="mt-6">
       <h1 class="mb-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
@@ -127,3 +129,34 @@ const meetupGames = allGames.filter((game) => {
     </article>
   </main>
 </Layout>
+
+<script>
+  const backLink = document.querySelector<HTMLAnchorElement>("#back-link");
+
+  backLink?.addEventListener("click", (event) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    if (!document.referrer) return;
+
+    try {
+      const refUrl = new URL(document.referrer);
+      const isSameOrigin = refUrl.origin === window.location.origin;
+      const isDifferentPage = refUrl.href !== window.location.href;
+
+      if (isSameOrigin && isDifferentPage && window.history.length > 1) {
+        event.preventDefault();
+        window.history.back();
+      }
+    } catch {
+      // Leave default href fallback
+    }
+  });
+</script>

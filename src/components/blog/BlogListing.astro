@@ -9,23 +9,87 @@ interface Props {
   locale: "en" | "ko";
 }
 
+type FeedKind = "post" | "meetup" | "past-meetup";
+
+interface FeedItem {
+  id: string;
+  kind: FeedKind;
+  title: string;
+  excerpt?: string;
+  date?: Date;
+  coverImage?: string;
+  href: string;
+}
+
 const { locale } = Astro.props;
 const t = translations[locale];
 
-const posts = filterByLocale(await getCollection("posts"), locale).filter(
-  (post) => post.data.title?.trim(),
-);
+const posts = filterByLocale(await getCollection("posts"), locale)
+  .filter((post) => post.data.title?.trim())
+  .map((post): FeedItem => ({
+    id: post.id,
+    kind: "post",
+    title: post.data.title!.trim(),
+    excerpt: post.data.excerpt,
+    date: post.data.publishDate,
+    coverImage: post.data.coverImage,
+    href: getLocalizedUrl(post.id, locale, "blog"),
+  }));
 
-const sortedPosts = [...posts].sort((a, b) => {
-  const dateA = a.data.publishDate?.getTime() ?? 0;
-  const dateB = b.data.publishDate?.getTime() ?? 0;
+const meetups = filterByLocale(await getCollection("meetups"), locale)
+  .filter((meetup) => meetup.data.title?.trim())
+  .map((meetup): FeedItem => ({
+    id: meetup.id,
+    kind: "meetup",
+    title: meetup.data.title!.trim(),
+    excerpt: meetup.data.location
+      ? [meetup.data.location, meetup.data.startTime]
+          .filter(Boolean)
+          .join(" · ")
+      : undefined,
+    date: meetup.data.date,
+    coverImage: meetup.data.cover,
+    href: getLocalizedUrl(meetup.id, locale, "meetups"),
+  }));
 
-  return dateB - dateA;
-});
+const pastMeetups = filterByLocale(await getCollection("pastMeetups"), locale)
+  .filter((meetup) => meetup.data.title?.trim())
+  .map((meetup): FeedItem => ({
+    id: meetup.id,
+    kind: "past-meetup",
+    title: meetup.data.title!.trim(),
+    excerpt: meetup.data.description,
+    date: meetup.data.date,
+    coverImage: meetup.data.images[0],
+    href: getLocalizedUrl(meetup.id, locale, "past-meetups"),
+  }));
 
-function getPostUrl(id: string) {
-  return getLocalizedUrl(id, locale, "blog");
-}
+const kindPriority: Record<FeedKind, number> = {
+  post: 0,
+  "past-meetup": 1,
+  meetup: 2,
+};
+
+const seenKeys = new Set<string>();
+const feedItems = [...posts, ...pastMeetups, ...meetups]
+  .sort((a, b) => {
+    const dateDiff = (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0);
+    if (dateDiff !== 0) return dateDiff;
+    return kindPriority[a.kind] - kindPriority[b.kind];
+  })
+  .filter((item) => {
+    const dateKey = item.date ? item.date.toISOString().slice(0, 10) : "";
+    const dedupeKey = `${item.title.toLowerCase()}::${dateKey}`;
+    if (seenKeys.has(dedupeKey)) return false;
+    seenKeys.add(dedupeKey);
+    return true;
+  });
+
+const kindTranslationKey: Record<FeedKind, keyof typeof t> = {
+  post: "blogKindPost",
+  meetup: "blogKindMeetup",
+  "past-meetup": "blogKindPastMeetup",
+};
 ---
 
 <Layout title={t.blogTitle}>
@@ -36,20 +100,18 @@ function getPostUrl(id: string) {
     </header>
 
     <div id="blog-grid" class="flex flex-col gap-6">
-      {sortedPosts.map((post, index) => (
+      {feedItems.map((item, index) => (
         <article
           class="blog-card group overflow-hidden border border-slate-200 transition-colors hover:border-slate-400"
+          data-kind={item.kind}
           data-original-index={index}
         >
-          <a
-            href={getPostUrl(post.id)}
-            class="grid grid-cols-1 sm:grid-cols-[220px_1fr]"
-          >
-            {post.data.coverImage && (
+          <a href={item.href} class="grid grid-cols-1 sm:grid-cols-[220px_1fr]">
+            {item.coverImage && (
               <div class="aspect-[16/10] overflow-hidden bg-slate-100 sm:aspect-auto sm:min-h-full">
                 <img
-                  src={post.data.coverImage}
-                  alt={post.data.title}
+                  src={item.coverImage}
+                  alt={item.title}
                   loading="lazy"
                   class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
@@ -57,18 +119,19 @@ function getPostUrl(id: string) {
             )}
 
             <div class="p-5 sm:p-6">
-              {post.data.publishDate && (
-                <span class="text-xs font-medium uppercase tracking-wider text-slate-500">
-                  {formatDate(post.data.publishDate, locale)}
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-500">
+                <span class="border border-slate-300 px-2 py-0.5 text-[11px] text-slate-700">
+                  {t[kindTranslationKey[item.kind]]}
                 </span>
-              )}
+                {item.date && <span>{formatDate(item.date, locale)}</span>}
+              </div>
 
               <h2 class="mb-3 mt-2 text-xl font-semibold tracking-tight text-slate-900 transition-colors group-hover:text-slate-600">
-                {post.data.title}
+                {item.title}
               </h2>
 
-              {post.data.excerpt && (
-                <p class="mb-4 leading-7 text-slate-600">{post.data.excerpt}</p>
+              {item.excerpt && (
+                <p class="mb-4 leading-7 text-slate-600">{item.excerpt}</p>
               )}
 
               <span class="text-sm font-medium text-slate-500">
@@ -198,7 +261,7 @@ function getPostUrl(id: string) {
 
     pagination.appendChild(
       createPageButton(
-        nextLabel,
+        "Next",
         currentPage + 1,
         false,
         currentPage === totalPages,

@@ -51,7 +51,7 @@ const sortedGames = [...games].sort((a, b) => {
     <div id="games-grid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {sortedGames.map((game, index) => (
         <article
-          class="group overflow-hidden border border-slate-200 transition hover:border-slate-400"
+          class="game-card group overflow-hidden border border-slate-200 transition hover:border-slate-400"
           data-title={game.data.title}
           data-description={game.data.description ?? ""}
           data-developer={game.data.developer ?? ""}
@@ -254,6 +254,10 @@ const sortedGames = [...games].sort((a, b) => {
       card.hidden = false;
       grid?.appendChild(card);
     });
+
+    if (grid) {
+      grid.classList.toggle("hidden", filtered.length === 0);
+    }
 
     if (empty) {
       empty.classList.toggle("hidden", filtered.length > 0);

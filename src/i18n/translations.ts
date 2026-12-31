@@ -90,6 +90,9 @@ export const translations = {
     blogPrevious: "Previous",
     blogNext: "Next",
     blogPaginationLabel: "News pagination",
+    blogKindPost: "Post",
+    blogKindMeetup: "Meetup",
+    blogKindPastMeetup: "Past Meetup",
     //friends ------------------
     friendsTitle: "Indie Directory",
     friendsHeading: "Indie Directory",
@@ -206,6 +209,9 @@ export const translations = {
     blogPrevious: "이전",
     blogNext: "다음",
     blogPaginationLabel: "뉴스 페이지 탐색",
+    blogKindPost: "글",
+    blogKindMeetup: "예정 모임",
+    blogKindPastMeetup: "지난 모임",
     //friends ------------------
     friendsTitle: "인디 단체 목록",
     friendsHeading: "인디 단체 목록",

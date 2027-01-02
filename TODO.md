@@ -21,7 +21,15 @@
 
 ### PENDING (LOW PRIORITY)
 
-- [ ]
+- [ ] Previous meetups don't show up in Previous Meetups header on landing page.
+- [ ] Meetups don't become previous meetups when the time passes. (Perhaps this is why the "Register for this meetup" button still exists?
+- [ ] Change "Register for this meetup" button label to "Meetup Details ↗" / "모임정보 ↗"
+- [ ] Cover image should appear on Meetup Details page
+- [ ] Side bar boxes should start at the same height as the body text on game detail pages
+- [ ] Add Reddit and Meetup.com, Bluesky to links in individual communities in Friends Page
+- [ ] Need custom sort for Friends and Communities. (We need to sort by region and importance)
+- [ ] Need a "Location" field for the friends and community pages.
+
 
 ### FUTURE IMPLEMENTATIONS
 

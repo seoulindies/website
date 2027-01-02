@@ -1,5 +1,5 @@
 ---
-title: Tokyo Game Bridge
+title: Tokyo Game Bridge (토쿄)
 description: Tokyo Game Bridge is a vibrant, inclusive community of videogame
   professionals promoting creativity, education and growth through social
   outreach, networking opportunities and cultural events that celebrate the

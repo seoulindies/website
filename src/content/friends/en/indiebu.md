@@ -1,5 +1,5 @@
 ---
-title: Indiebu
+title: Indiebu (Busan)
 description: Busan, where the sea meets the sky. On that horizon, indie
   developers from Busan and Gyeongnam make, share, and connect through games.
   IndieBu is the community behind the birth of BIC, GGJ Busan, and the local
